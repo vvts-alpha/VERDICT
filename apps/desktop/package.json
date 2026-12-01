@@ -1,6 +1,6 @@
 {
   "name": "@veritas/desktop",
-  "version": "2026.10.1",
+  "version": "2026.12.1",
   "private": true,
   "type": "module",
   "main": "dist/main.js",
