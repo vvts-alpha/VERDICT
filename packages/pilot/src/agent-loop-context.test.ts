@@ -149,3 +149,43 @@ test("a truncated reply still runs the complete tool call it carried, then conti
         assert.ok(nudged, `${mode}: the model was told its reply was truncated`);
     }
 });
+
+test("an empty summary (reasoning-starved) is retried with a nudge instead of pausing", async () => {
+    let executed = 0;
+    let summaryCalls = 0;
+    let nudgeSeen = false;
+    const summaryCaps: number[] = [];
+    const tools: PilotToolDef[] = [{ name: "probe", description: "p", inputSchema: {}, handler: async () => { executed++; return { content: [{ text: "x".repeat(16000) }] }; } }];
+    const fetchImpl: FetchLike = async (_url, init) => {
+        const r = JSON.parse(String(init.body)) as Request & { max_completion_tokens?: number };
+        if (isSummary(r)) {
+            summaryCalls++;
+            summaryCaps.push((r.max_tokens ?? r.max_completion_tokens)!);
+            if (r.messages.some((m) => String(m.content).includes("contained no handoff text"))) nudgeSeen = true;
+            // First attempt: thinking-mode model burned the whole budget on reasoning — empty content.
+            if (summaryCalls === 1) return reply({ content: "" }, "length");
+            return reply({ content: "Tested /rest/user/login for sqli, evidence ev-9. Continue remaining classes." });
+        }
+        return reply(native(executed + 1));
+    };
+    const result = await runOpenAiAgentLoop({ baseURL: "http://model.test/v1", model: "m", system: "s", goal: "g", tools, allowed: ["probe"], maxTurns: 10, contextWindowTokens: 256000, shouldStop: () => false, fetchImpl });
+    assert.equal(result.stopped, "max_turns");
+    assert.equal(result.contextFailure, undefined, "the stage did not pause on a transient empty summary");
+    assert.equal(executed, 10);
+    assert.ok(summaryCalls >= 2, `the empty summary was retried (got ${summaryCalls} summary calls)`);
+    assert.ok(nudgeSeen, "the retry asked the model for direct handoff output");
+    assert.ok(summaryCaps.every((c) => c >= 8_192), `summary budget leaves room for reasoning + handoff (got ${summaryCaps.join(",")})`);
+});
+
+test("persistently empty summaries still pause the stage (safe backstop)", async () => {
+    let summaryCalls = 0;
+    const tools: PilotToolDef[] = [{ name: "probe", description: "p", inputSchema: {}, handler: async () => { return { content: [{ text: "x".repeat(16000) }] }; } }];
+    const fetchImpl: FetchLike = async (_url, init) => {
+        const r = JSON.parse(String(init.body)) as Request;
+        if (isSummary(r)) { summaryCalls++; return reply({ content: "" }, "length"); }
+        return reply(native(1));
+    };
+    const result = await runOpenAiAgentLoop({ baseURL: "http://model.test/v1", model: "m", system: "s", goal: "g", tools, allowed: ["probe"], maxTurns: 10, contextWindowTokens: 8192, shouldStop: () => false, fetchImpl });
+    assert.equal(result.contextFailure, true, "after 3 empty attempts the run still pauses rather than blowing the window");
+    assert.equal(summaryCalls, 3, `one summarization made exactly 3 attempts before giving up (got ${summaryCalls})`);
+});

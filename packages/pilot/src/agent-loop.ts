@@ -236,13 +236,24 @@ function createContext(p: OpenAiLoopParams, tools?: unknown): AgentContext {
     return new AgentContext({
         windowTokens: p.contextWindowTokens, tools, onUsage: p.onContext, onText: p.onText, checkpoint: p.contextCheckpoint,
         summarize: async (messages, maxTokens) => {
-            const response = await chatCompletion(p, messages, undefined, maxTokens);
-            const choice = response.choices?.[0];
-            if (response.error || !choice || choice.message?.tool_calls?.length) {
-                throw new Error("The model could not complete the history summary.");
+            // Thinking-mode upstreams can spend the whole completion budget on reasoning_content and return
+            // EMPTY content (finish_reason=length). That is a successful HTTP response, so chatCompletion
+            // does not retry it — retry here with an escalating directness nudge before giving up.
+            for (let attempt = 0; attempt < 3; attempt++) {
+                const request: ChatMessage[] = attempt === 0 ? messages : [...messages, { role: "user", content:
+                    "Your previous reply contained no handoff text. Respond with ONLY the handoff summary itself: " +
+                    "concise factual prose covering the goal, progress, evidence references, and next steps. " +
+                    "Do not analyze or deliberate at length — write the handoff directly." }];
+                const response = await chatCompletion(p, request, undefined, maxTokens);
+                const choice = response.choices?.[0];
+                if (response.error || !choice || choice.message?.tool_calls?.length) {
+                    throw new Error("The model could not complete the history summary.");
+                }
+                // A length-truncated handoff is still a usable summary — the caller bounds it to size.
+                const text = contentToString(choice.message?.content).trim();
+                if (text) return text;
             }
-            // A length-truncated handoff is still a usable summary — the caller bounds it to size.
-            return contentToString(choice.message?.content);
+            return "";
         },
     });
 }

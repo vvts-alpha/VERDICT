@@ -118,7 +118,9 @@ export class AgentContext {
         const old = rounds.slice(0, rounds.length - keep).flat();
         const tail = keep ? rounds.slice(-keep).flat() : [];
         const transcript = JSON.stringify(old);
-        const summaryOutputTokens = Math.min(4_096, this.reservedTokens);
+        // Thinking-mode models (DeepSeek) spend part of the completion budget on reasoning before any
+        // content; a too-small cap starves the handoff to empty. 8k leaves room for reasoning + handoff.
+        const summaryOutputTokens = Math.min(8_192, this.reservedTokens);
         const summaryInputLimit = Math.min(this.trigger, this.windowTokens - summaryOutputTokens);
         let summary = this.summary;
         let offset = 0;
