@@ -21,7 +21,16 @@ const CRED_FIELD = /^(new|repeat|password|pass|pwd|current|confirm|answer|email|
 
 /** Keys worth recording for generic writes (top-level scalars only). */
 const FIELD_KEY =
-  /^(email|username|user(name)?|login|name|firstName|lastName|password|pwd|new|repeat|current|answer|role|id|userId|email|phone|mobileNum|address|city|zipCode|country|balance|quantity|qty|price|status|comment|review|rating|title|description|deluxe|isAdmin|isActive|amount|securityAnswer)$/i;
+  /^(email|username|user(name)?|login|name|firstName|lastName|password|pwd|new|newPassword|new_password|repeat|repeatNewPassword|current|currentPassword|answer|role|id|userId|email|phone|mobileNum|address|city|zipCode|country|balance|quantity|qty|price|status|comment|review|rating|title|description|deluxe|isAdmin|isActive|amount|securityAnswer)$/i;
+
+/** sessionRef of the session's OWN current auth material — compared against a mutation request's ref to decide
+ *  whether the request rode this session's identity (vs a stolen/SQLi-token identity). */
+function ownSessionRef(s: PilotSession): string {
+  const headers: Record<string, string> = {};
+  if (s.currentCookie) headers.cookie = s.currentCookie;
+  if (s.currentBearer) headers.authorization = `Bearer ${s.currentBearer}`;
+  return Object.keys(headers).length ? sessionRefOf(headers) : "";
+}
 
 const MAX_FIELD_LEN = 200;
 
@@ -90,8 +99,26 @@ export function mutationFromRecord(s: PilotSession, rec: EvidenceRecord): Mutati
   const fields = scalarFields(rec.request.body, u);
   if (!Object.keys(fields).length && method === "GET") return null;
   const action = classify(u, method, fields);
-  const subject = fields.email ?? fields.username ?? fields.user ?? undefined;
   const sessionRef = sessionRefOf(rec.request.headers ?? {});
+  if (action === "password-change" || action === "password-reset") {
+    // The new credential arrives under target-specific keys (new/repeat/newPassword/…) — canonicalize it onto
+    // "password" so effectiveCreds' single lookup key actually finds it. Prefer explicit new-value keys over a
+    // bare "password" field, which in a change form may still hold the OLD value.
+    const npw = fields.new ?? fields.newPassword ?? fields.password;
+    if (npw) fields.password = npw;
+  }
+  let subject = fields.email ?? fields.username ?? fields.user ?? undefined;
+  if (!subject && (action === "password-change" || action === "password-reset")) {
+    // change/reset-password usually carries NO identity field — it acts on the caller's own account. Attribute
+    // it to this session's role username so effectiveCreds can recover the rotation, but ONLY when the request
+    // rides this session's own auth material: a probe fired with a stolen/SQLi token must not rewrite the
+    // worker role's credential entry with someone else's password.
+    const ownRef = ownSessionRef(s);
+    // The session material always belongs to the role the session is CURRENTLY acting as — not necessarily the
+    // worker's originally bound role (the model may have login()ed into a different role mid-screen).
+    const creds = s.roleCreds.get(s.currentRole || s.boundRole || "");
+    if (ownRef && ownRef === sessionRef && creds?.username) subject = creds.username;
+  }
   return {
     screenId: rec.screenId !== "pilot" ? rec.screenId : (s.currentScreenId ?? null),
     role: s.currentRole || null,
