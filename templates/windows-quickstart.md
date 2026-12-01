@@ -1,10 +1,20 @@
 # VERDICT {{VERSION}} — Windows quickstart
 
+## Verify before installing
+
+The installer is not code-signed, so Windows may show an unknown-publisher or SmartScreen warning. Before running it, verify the downloaded bytes against the hashes published in the same release — this check is stronger than a publisher signature, because it proves you hold the exact installer that passed the release validation.
+
+In PowerShell, in the download directory:
+
+```powershell
+Get-FileHash .\VERDICT.Setup.{{VERSION}}.exe -Algorithm SHA256
+```
+
+Compare the output with the installer line in `SHA256SUMS.txt` from the same release page. The hash must match exactly. `artifact-manifest.json` in the release also records the validated installer's hash, size, and runtime versions. If the hash does not match, do not run the file.
+
 ## Install
 
-Close VERDICT, download `VERDICT.Setup.{{VERSION}}.exe`, and run it. Settings and saved assessments live in the VERDICT folder under your Windows roaming application data directory. Keep a backup before migrating important assessments.
-
-`SHA256SUMS.txt` records release hashes. In PowerShell, use `Get-FileHash .\VERDICT.Setup.{{VERSION}}.exe -Algorithm SHA256` to compare the installer hash.
+Close VERDICT, then run the verified installer. If SmartScreen warns, choose **More info → Run anyway** only after the hash check above. Settings and saved assessments live in the VERDICT folder under your Windows roaming application data directory. Keep a backup before migrating important assessments.
 
 ## Configure
 

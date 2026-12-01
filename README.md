@@ -46,7 +46,7 @@ Download [the latest Windows installer](https://github.com/vvts-alpha/VERDICT/re
 
 You need **Chrome or Edge** for automated browsing and PDF generation, plus your own LLM credentials or an authenticated Windows `claude` command. The embedded browser for manual login is included.
 
-The installer is unsigned; Windows may display an unknown-publisher or SmartScreen warning. Automatic updates are not included. Windows x64 is the distributed installer; Linux/macOS packaging configuration remains available to source developers.
+The installer is unsigned; Windows may display an unknown-publisher or SmartScreen warning. Verify the installer hash against `SHA256SUMS.txt` in the release before running it — the quickstart included in each release walks through the check. Automatic updates are not included. Windows x64 is the distributed installer; Linux/macOS packaging configuration remains available to source developers.
 
 ### 2. Set up a model
 
