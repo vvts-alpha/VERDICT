@@ -17,7 +17,7 @@
     "build:main": "tsc -p tsconfig.build.json",
     "build": "pnpm build:renderer && pnpm build:main",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p renderer/tsconfig.json --noEmit",
-    "test": "node --import tsx --experimental-test-module-mocks --disable-warning=ExperimentalWarning --test 'src/**/*.test.ts' 'packaging/*.test.cjs'",
+    "test": "node --import tsx --experimental-test-module-mocks --disable-warning=ExperimentalWarning --test \"src/**/*.test.ts\" \"packaging/*.test.cjs\"",
     "start": "electron dist/main.js",
     "dev": "pnpm build && electron dist/main.js",
     "spike": "electron src/spike.mjs",

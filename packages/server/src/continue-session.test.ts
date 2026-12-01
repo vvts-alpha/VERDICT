@@ -58,8 +58,18 @@ test("continuation rejects empty captures, outside files, and non-auth handoffs"
   const outside = mkdtempSync(join(tmpdir(), "verdict-outside-"));
   t.after(() => rmSync(outside, { recursive: true, force: true }));
   writeFileSync(join(outside, "capture.json"), '{"cookies":[{}]}');
-  symlinkSync(join(outside, "capture.json"), join(f.root, "link.json"));
-  assert.throws(() => continueSession(f.root, "run", { cookieFile: join(f.root, "link.json") }, f.store, supervisor), /inside/);
+  assert.throws(() => continueSession(f.root, "run", { cookieFile: join(outside, "capture.json") }, f.store, supervisor), /inside/);
+  // Windows without Developer Mode/elevation cannot create symlinks; the escape check is still exercised on Linux CI.
+  let linked = true;
+  try {
+    symlinkSync(join(outside, "capture.json"), join(f.root, "link.json"));
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "EPERM") linked = false;
+    else throw e;
+  }
+  if (linked) {
+    assert.throws(() => continueSession(f.root, "run", { cookieFile: join(f.root, "link.json") }, f.store, supervisor), /inside/);
+  }
   writeFileSync(f.capture, '{"cookies":[{}]}');
   f.store.upsertHandoff("run", { id: "approval", reason: "approval", url: null, status: "pending", message: "approval", createdAt: new Date().toISOString(), resolvedAt: null });
   assert.throws(() => continueSession(f.root, "run", { cookieFile: f.capture, handoffId: "approval" }, f.store, supervisor), /not a login/);
