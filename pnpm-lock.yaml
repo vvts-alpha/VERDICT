@@ -51,10 +51,10 @@ importers:
     devDependencies:
       '@tailwindcss/vite':
         specifier: 4.3.3
-        version: 4.3.3(vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))
+        version: 4.3.3(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))
       '@types/node':
         specifier: ^22.10.6
-        version: 22.20.7
+        version: 22.20.8
       '@types/react':
         specifier: ^18.3.12
         version: 18.3.32
@@ -63,7 +63,7 @@ importers:
         version: 18.3.7(@types/react@18.3.32)
       '@vitejs/plugin-react':
         specifier: ^4.3.4
-        version: 4.7.0(vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))
+        version: 4.7.0(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))
       electron:
         specifier: 45.3.2
         version: 45.3.2
@@ -78,7 +78,7 @@ importers:
         version: 5.9.3
       vite:
         specifier: ^6.4.4
-        version: 6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
+        version: 6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
 
   packages/agent:
     dependencies:
@@ -97,7 +97,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: ^22.10.6
-        version: 22.20.7
+        version: 22.20.8
       tsx:
         specifier: ^4.19.2
         version: 4.23.15
@@ -137,7 +137,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: ^22.10.6
-        version: 22.20.7
+        version: 22.20.8
       tsx:
         specifier: ^4.19.2
         version: 4.23.15
@@ -153,7 +153,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: ^22.10.6
-        version: 22.20.7
+        version: 22.20.8
       tsx:
         specifier: ^4.19.2
         version: 4.23.15
@@ -178,7 +178,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: ^22.10.6
-        version: 22.20.7
+        version: 22.20.8
       tsx:
         specifier: ^4.19.2
         version: 4.23.15
@@ -190,7 +190,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: ^22.10.6
-        version: 22.20.7
+        version: 22.20.8
       tsx:
         specifier: ^4.19.2
         version: 4.23.15
@@ -209,7 +209,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: ^22.10.6
-        version: 22.20.7
+        version: 22.20.8
       tsx:
         specifier: ^4.19.2
         version: 4.23.15
@@ -243,7 +243,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: ^22.10.6
-        version: 22.20.7
+        version: 22.20.8
       graphql:
         specifier: 16.10.0
         version: 16.10.0
@@ -265,7 +265,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: ^22.10.6
-        version: 22.20.7
+        version: 22.20.8
       tsx:
         specifier: ^4.19.2
         version: 4.23.15
@@ -290,7 +290,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: ^22.10.6
-        version: 22.20.7
+        version: 22.20.8
       '@types/ws':
         specifier: ^8.5.13
         version: 8.18.2
@@ -333,7 +333,7 @@ importers:
     devDependencies:
       '@tailwindcss/vite':
         specifier: 4.3.3
-        version: 4.3.3(vite@6.4.6(@types/node@24.19.4)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))
+        version: 4.3.3(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))
       '@types/react':
         specifier: ^18.3.12
         version: 18.3.32
@@ -345,7 +345,7 @@ importers:
         version: link:../core
       '@vitejs/plugin-react':
         specifier: ^4.3.4
-        version: 4.7.0(vite@6.4.6(@types/node@24.19.4)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))
+        version: 4.7.0(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3
@@ -354,7 +354,7 @@ importers:
         version: 5.9.3
       vite:
         specifier: ^6.4.4
-        version: 6.4.6(@types/node@24.19.4)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
+        version: 6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
 
 packages:
 
@@ -1795,11 +1795,11 @@ packages:
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
-  '@types/node@22.20.7':
-    resolution: {integrity: sha512-F/Mcc4pD3YwXQCG50hb8BjB5RmrOere6hge7n2XHf0V8tpkZOVEjwYv9Ql7n0MpMn8Bv7+q12P9w6UHsBm0Sfw==}
+  '@types/node@22.20.8':
+    resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
 
-  '@types/node@24.19.4':
-    resolution: {integrity: sha512-s04odlR3ksJrLu7QLi+pddkWLD0RmSbcP9KuWn2/ozQKAp/YgwBC/6x9kJj8yAzZnGPfxePm7zm7nysVPCRagw==}
+  '@types/node@24.19.5':
+    resolution: {integrity: sha512-ec/rFZqAUZi/EC7ULlCz+5PA1LhVyJRuKosNWxIwxqmTBl2s3HrNfHePxJboPKzzjPl4POoSp1b0bSyrjz2sRQ==}
 
   '@types/prop-types@15.7.15':
     resolution: {integrity: sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw==}
@@ -3919,19 +3919,19 @@ snapshots:
       '@tailwindcss/oxide-win32-arm64-msvc': 4.3.3
       '@tailwindcss/oxide-win32-x64-msvc': 4.3.3
 
-  '@tailwindcss/vite@4.3.3(vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))':
+  '@tailwindcss/vite@4.3.3(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))':
     dependencies:
       '@tailwindcss/node': 4.3.3
       '@tailwindcss/oxide': 4.3.3
       tailwindcss: 4.3.3
-      vite: 6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
+      vite: 6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
 
-  '@tailwindcss/vite@4.3.3(vite@6.4.6(@types/node@24.19.4)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))':
+  '@tailwindcss/vite@4.3.3(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))':
     dependencies:
       '@tailwindcss/node': 4.3.3
       '@tailwindcss/oxide': 4.3.3
       tailwindcss: 4.3.3
-      vite: 6.4.6(@types/node@24.19.4)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
+      vite: 6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
 
   '@types/babel__core@7.20.5':
     dependencies:
@@ -3956,11 +3956,11 @@ snapshots:
 
   '@types/estree@1.0.9': {}
 
-  '@types/node@22.20.7':
+  '@types/node@22.20.8':
     dependencies:
       undici-types: 6.21.0
 
-  '@types/node@24.19.4':
+  '@types/node@24.19.5':
     dependencies:
       undici-types: 7.24.6
 
@@ -3977,9 +3977,9 @@ snapshots:
 
   '@types/ws@8.18.2':
     dependencies:
-      '@types/node': 22.20.7
+      '@types/node': 22.20.8
 
-  '@vitejs/plugin-react@4.7.0(vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))':
+  '@vitejs/plugin-react@4.7.0(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))':
     dependencies:
       '@babel/core': 7.29.7
       '@babel/plugin-transform-react-jsx-self': 7.29.7(@babel/core@7.29.7)
@@ -3987,11 +3987,11 @@ snapshots:
       '@rolldown/pluginutils': 1.0.0-beta.27
       '@types/babel__core': 7.20.5
       react-refresh: 0.17.0
-      vite: 6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
+      vite: 6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
     transitivePeerDependencies:
       - supports-color
 
-  '@vitejs/plugin-react@4.7.0(vite@6.4.6(@types/node@24.19.4)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))':
+  '@vitejs/plugin-react@4.7.0(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))':
     dependencies:
       '@babel/core': 7.29.7
       '@babel/plugin-transform-react-jsx-self': 7.29.7(@babel/core@7.29.7)
@@ -3999,7 +3999,7 @@ snapshots:
       '@rolldown/pluginutils': 1.0.0-beta.27
       '@types/babel__core': 7.20.5
       react-refresh: 0.17.0
-      vite: 6.4.6(@types/node@24.19.4)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
+      vite: 6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
     transitivePeerDependencies:
       - supports-color
 
@@ -4118,7 +4118,7 @@ snapshots:
     dependencies:
       '@electron-internal/extract-zip': 1.0.5
       '@electron/get': 5.1.0
-      '@types/node': 24.19.4
+      '@types/node': 24.19.5
     transitivePeerDependencies:
       - supports-color
 
@@ -4801,7 +4801,7 @@ snapshots:
 
   vary@1.1.2: {}
 
-  vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15):
+  vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15):
     dependencies:
       esbuild: 0.25.12
       fdir: 6.5.0(picomatch@4.0.4)
@@ -4810,13 +4810,13 @@ snapshots:
       rollup: 4.61.1
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 22.20.7
+      '@types/node': 22.20.8
       fsevents: 2.3.3
       jiti: 2.7.0
       lightningcss: 1.32.0
       tsx: 4.23.15
 
-  vite@6.4.6(@types/node@24.19.4)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15):
+  vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15):
     dependencies:
       esbuild: 0.25.12
       fdir: 6.5.0(picomatch@4.0.4)
@@ -4825,7 +4825,7 @@ snapshots:
       rollup: 4.61.1
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 24.19.4
+      '@types/node': 24.19.5
       fsevents: 2.3.3
       jiti: 2.7.0
       lightningcss: 1.32.0
