@@ -51,7 +51,7 @@ importers:
     devDependencies:
       '@tailwindcss/vite':
         specifier: 4.3.3
-        version: 4.3.3(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))
+        version: 4.3.3(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16))
       '@types/node':
         specifier: ^22.10.6
         version: 22.20.8
@@ -63,7 +63,7 @@ importers:
         version: 18.3.7(@types/react@18.3.32)
       '@vitejs/plugin-react':
         specifier: ^4.3.4
-        version: 4.7.0(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))
+        version: 4.7.0(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16))
       electron:
         specifier: 45.3.2
         version: 45.3.2
@@ -72,13 +72,13 @@ importers:
         version: 4.3.3
       tsx:
         specifier: ^4.19.2
-        version: 4.23.15
+        version: 4.23.16
       typescript:
         specifier: ^5.7.3
         version: 5.9.3
       vite:
         specifier: ^6.4.4
-        version: 6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
+        version: 6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16)
 
   packages/agent:
     dependencies:
@@ -100,7 +100,7 @@ importers:
         version: 22.20.8
       tsx:
         specifier: ^4.19.2
-        version: 4.23.15
+        version: 4.23.16
       typescript:
         specifier: ^5.7.3
         version: 5.9.3
@@ -140,7 +140,7 @@ importers:
         version: 22.20.8
       tsx:
         specifier: ^4.19.2
-        version: 4.23.15
+        version: 4.23.16
       typescript:
         specifier: ^5.7.3
         version: 5.9.3
@@ -156,7 +156,7 @@ importers:
         version: 22.20.8
       tsx:
         specifier: ^4.19.2
-        version: 4.23.15
+        version: 4.23.16
       typescript:
         specifier: ^5.7.3
         version: 5.9.3
@@ -181,7 +181,7 @@ importers:
         version: 22.20.8
       tsx:
         specifier: ^4.19.2
-        version: 4.23.15
+        version: 4.23.16
       typescript:
         specifier: ^5.7.3
         version: 5.9.3
@@ -193,7 +193,7 @@ importers:
         version: 22.20.8
       tsx:
         specifier: ^4.19.2
-        version: 4.23.15
+        version: 4.23.16
       typescript:
         specifier: ^5.7.3
         version: 5.9.3
@@ -212,7 +212,7 @@ importers:
         version: 22.20.8
       tsx:
         specifier: ^4.19.2
-        version: 4.23.15
+        version: 4.23.16
       typescript:
         specifier: ^5.7.3
         version: 5.9.3
@@ -249,7 +249,7 @@ importers:
         version: 16.10.0
       tsx:
         specifier: ^4.19.2
-        version: 4.23.15
+        version: 4.23.16
       typescript:
         specifier: ^5.7.3
         version: 5.9.3
@@ -268,7 +268,7 @@ importers:
         version: 22.20.8
       tsx:
         specifier: ^4.19.2
-        version: 4.23.15
+        version: 4.23.16
       typescript:
         specifier: ^5.7.3
         version: 5.9.3
@@ -296,7 +296,7 @@ importers:
         version: 8.18.2
       tsx:
         specifier: ^4.19.2
-        version: 4.23.15
+        version: 4.23.16
       typescript:
         specifier: ^5.7.3
         version: 5.9.3
@@ -333,7 +333,7 @@ importers:
     devDependencies:
       '@tailwindcss/vite':
         specifier: 4.3.3
-        version: 4.3.3(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))
+        version: 4.3.3(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16))
       '@types/react':
         specifier: ^18.3.12
         version: 18.3.32
@@ -345,7 +345,7 @@ importers:
         version: link:../core
       '@vitejs/plugin-react':
         specifier: ^4.3.4
-        version: 4.7.0(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))
+        version: 4.7.0(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16))
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3
@@ -354,7 +354,7 @@ importers:
         version: 5.9.3
       vite:
         specifier: ^6.4.4
-        version: 6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
+        version: 6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16)
 
 packages:
 
@@ -2501,8 +2501,8 @@ packages:
   tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
 
-  tsx@4.23.15:
-    resolution: {integrity: sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw==}
+  tsx@4.23.16:
+    resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -3919,19 +3919,19 @@ snapshots:
       '@tailwindcss/oxide-win32-arm64-msvc': 4.3.3
       '@tailwindcss/oxide-win32-x64-msvc': 4.3.3
 
-  '@tailwindcss/vite@4.3.3(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))':
+  '@tailwindcss/vite@4.3.3(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16))':
     dependencies:
       '@tailwindcss/node': 4.3.3
       '@tailwindcss/oxide': 4.3.3
       tailwindcss: 4.3.3
-      vite: 6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
+      vite: 6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16)
 
-  '@tailwindcss/vite@4.3.3(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))':
+  '@tailwindcss/vite@4.3.3(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16))':
     dependencies:
       '@tailwindcss/node': 4.3.3
       '@tailwindcss/oxide': 4.3.3
       tailwindcss: 4.3.3
-      vite: 6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
+      vite: 6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16)
 
   '@types/babel__core@7.20.5':
     dependencies:
@@ -3979,7 +3979,7 @@ snapshots:
     dependencies:
       '@types/node': 22.20.8
 
-  '@vitejs/plugin-react@4.7.0(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))':
+  '@vitejs/plugin-react@4.7.0(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16))':
     dependencies:
       '@babel/core': 7.29.7
       '@babel/plugin-transform-react-jsx-self': 7.29.7(@babel/core@7.29.7)
@@ -3987,11 +3987,11 @@ snapshots:
       '@rolldown/pluginutils': 1.0.0-beta.27
       '@types/babel__core': 7.20.5
       react-refresh: 0.17.0
-      vite: 6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
+      vite: 6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16)
     transitivePeerDependencies:
       - supports-color
 
-  '@vitejs/plugin-react@4.7.0(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15))':
+  '@vitejs/plugin-react@4.7.0(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16))':
     dependencies:
       '@babel/core': 7.29.7
       '@babel/plugin-transform-react-jsx-self': 7.29.7(@babel/core@7.29.7)
@@ -3999,7 +3999,7 @@ snapshots:
       '@rolldown/pluginutils': 1.0.0-beta.27
       '@types/babel__core': 7.20.5
       react-refresh: 0.17.0
-      vite: 6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
+      vite: 6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16)
     transitivePeerDependencies:
       - supports-color
 
@@ -4751,7 +4751,7 @@ snapshots:
 
   tslib@2.8.1: {}
 
-  tsx@4.23.15:
+  tsx@4.23.16:
     dependencies:
       esbuild: 0.28.2
     optionalDependencies:
@@ -4801,7 +4801,7 @@ snapshots:
 
   vary@1.1.2: {}
 
-  vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15):
+  vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16):
     dependencies:
       esbuild: 0.25.12
       fdir: 6.5.0(picomatch@4.0.4)
@@ -4814,9 +4814,9 @@ snapshots:
       fsevents: 2.3.3
       jiti: 2.7.0
       lightningcss: 1.32.0
-      tsx: 4.23.15
+      tsx: 4.23.16
 
-  vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15):
+  vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.16):
     dependencies:
       esbuild: 0.25.12
       fdir: 6.5.0(picomatch@4.0.4)
@@ -4829,7 +4829,7 @@ snapshots:
       fsevents: 2.3.3
       jiti: 2.7.0
       lightningcss: 1.32.0
-      tsx: 4.23.15
+      tsx: 4.23.16
 
   which@2.0.2:
     dependencies:
